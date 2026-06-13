@@ -1,43 +1,43 @@
-# LeRobot — XLeRobot 版
+# LeRobot — XLeRobot Edition
 
-> 基于 [HuggingFace LeRobot](https://github.com/huggingface/lerobot)，集成 XLeRobot 机器人支持。
+> Based on [HuggingFace LeRobot](https://github.com/huggingface/lerobot) with XLeRobot hardware support integrated.
 >
-> 包含 XLerobot（3轮全向/2轮差速/麦克纳姆轮）机器人驱动模块。
+> Includes XLerobot (3-wheel omni / 2-wheel differential / mecanum) robot driver modules.
 
 ---
 
-## 环境安装
+## Environment Setup
 
-### 1. 创建环境
+### 1. Create Environment
 
-要求 Python **>= 3.12**：
+Requires Python **>= 3.12**:
 
 ```bash
 conda create -y -n lerobot python=3.12
 conda activate lerobot
 ```
 
-### 2. 安装 LeRobot
+### 2. Install LeRobot
 
 ```bash
-# 源码安装（推荐）
+# Install from source (recommended)
 cd lerobot
 pip install -e .
 
-# 或 pip 安装
+# Or via pip
 pip install lerobot
 ```
 
-### 3. 安装 VLA 模型依赖
+### 3. Install VLA Model Dependencies
 
-按需安装对应模型的额外依赖：
+Install the extra dependencies for your chosen VLA model:
 
-| 模型 | 命令 |
-|------|------|
-| X-VLA | `pip install -e ".[xvla]"` 或 `pip install 'lerobot[xvla]'` |
-| SmolVLA | `pip install -e ".[smolvla]"` 或 `pip install 'lerobot[smolvla]'` |
+| Model | Command |
+|-------|---------|
+| X-VLA | `pip install -e ".[xvla]"` or `pip install 'lerobot[xvla]'` |
+| SmolVLA | `pip install -e ".[smolvla]"` or `pip install 'lerobot[smolvla]'` |
 
-### 4. 安装 ffmpeg（视频解码必需）
+### 4. Install ffmpeg (Required for Video Decoding)
 
 ```bash
 conda install ffmpeg -c conda-forge
@@ -45,60 +45,60 @@ conda install ffmpeg -c conda-forge
 
 ---
 
-## 机器人驱动
+## Robot Drivers
 
-### 设置软链接
+### Setup Symlink
 
-让 Python 能找到 XLeRobot 的机器人模块：
+Make Python find XLeRobot's robot modules:
 
 ```bash
 bash /home/zach/XLeRobot/shared/setup_local.sh
 ```
 
-或直接从本仓库导入：
+Or import directly from this repository:
 
 ```python
 from lerobot.robots.xlerobot import XLerobot
 from lerobot.robots.xlerobot_2wheels import XLerobot2Wheels
 ```
 
-### 支持的机器人
+### Supported Robots
 
-| 模块 | 说明 | DOF |
-|------|------|-----|
-| `xlerobot` | 3 轮全向底盘 | 17-DOF |
-| `xlerobot_2wheels` | 2 轮差速底盘 | 16-DOF |
-| `xlerobot_mecanum` | 麦克纳姆轮底盘 | 17-DOF |
+| Module | Description | DOF |
+|--------|-------------|-----|
+| `xlerobot` | 3-wheel omni base | 17-DOF |
+| `xlerobot_2wheels` | 2-wheel differential drive | 16-DOF |
+| `xlerobot_mecanum` | Mecanum wheel base | 17-DOF |
 
 ---
 
-## 快速上手
+## Quick Start
 
-完整的硬件操作指南（校准、数据采集、数据集检查、排错）请见 XLeRobot 仓库：
+For the complete hardware operation guide (calibration, data collection, dataset inspection, troubleshooting), see the XLeRobot repository:
 
 ```
 xlerobot/shared/GUIDE.md
 ```
 
-### 校准机械臂
+### Calibrate Arms
 
 ```bash
-# 校准主臂
+# Calibrate leader arms
 lerobot-calibrate \
   --teleop.type=bi_so_leader \
   --teleop.left_arm_config.port=/dev/ttyACM2 \
   --teleop.right_arm_config.port=/dev/ttyACM3 \
   --teleop.id=bimanual_leader
 
-# 校准从臂（XLerobot 全校准）
+# Calibrate follower arms (full XLerobot calibration)
 python /home/zach/XLeRobot/shared/calibrate_xlerobot.py \
   --port1 /dev/ttyACM0 --port2 /dev/ttyACM1
 ```
 
-### 采集数据
+### Record Data
 
 ```bash
-# 模式 A：XLerobot 采集
+# Mode A: XLerobot recording
 python /home/zach/XLeRobot/software/src/record.py \
   --robot.type=xlerobot_2wheels \
   --robot.port1=/dev/ttyACM0 \
@@ -107,25 +107,25 @@ python /home/zach/XLeRobot/software/src/record.py \
   --dataset.single_task="your task" \
   --dataset.num_episodes=50
 
-# 模式 B：LeRobot 采集
+# Mode B: LeRobot recording
 cd /home/zach/XLeRobot/shared
 python collect_data.py --num-episodes 50 --task "your task"
 ```
 
 ---
 
-## VLA 模型指南
+## VLA Model Guides
 
-各 VLA 模型的训练和推理部署，见 XLeRobot 仓库下对应目录的 `GUIDE.md`：
+Training and inference steps for each VLA model are documented in the XLeRobot repository:
 
-| 模型 | 指南 |
-|------|------|
+| Model | Guide |
+|-------|-------|
 | **X-VLA** | `xlerobot/xvla_deploy/GUIDE.md` |
 | **SmolVLA** | `xlerobot/smolvla_deploy/GUIDE.md` |
 
 ---
 
-## 引用
+## Citation
 
 ```bibtex
 @misc{cadene2024lerobot,
