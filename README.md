@@ -1,5 +1,8 @@
 # LeRobot — XLeRobot Edition
 
+[![en](https://img.shields.io/badge/lang-en-blue.svg)](README.md)
+[![中文](https://img.shields.io/badge/lang-中文-brown.svg)](README_CN.md)
+
 > Based on [HuggingFace LeRobot](https://github.com/huggingface/lerobot) with XLeRobot hardware support integrated.
 >
 > Includes XLerobot (3-wheel omni / 2-wheel differential / mecanum) robot driver modules.
